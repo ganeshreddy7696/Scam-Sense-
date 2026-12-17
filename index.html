@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e1a1f">
+  <title>Scam Sense | Explainable Scam Detection</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Scam Sense home">
+      <span class="brand-mark" aria-hidden="true">⌁</span>
+      <span>Scam <strong>Sense</strong></span>
+    </a>
+
+    <button class="menu-toggle icon-button" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home" data-page="home" class="nav-link active">Home</a>
+      <a href="#how" data-page="how" class="nav-link">How it works</a>
+      <a href="#scan" data-page="scan" class="nav-link">Scan</a>
+      <a href="#history" data-page="history" class="nav-link">History</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">☼</button>
+      <div id="accountArea">
+        <button class="button button-small button-outline" id="openAuth">Login / Sign up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section active" id="home" data-section="home">
+      <div class="hero page-width">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> EXPLAINABLE SCAM DETECTION</div>
+          <h1>Got an offer that <span>sounds too good to be true?</span></h1>
+          <p class="hero-subtitle">Paste the message. Scam Sense shows the red flags and tells you what to do next.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-go="scan">Scan a message <span aria-hidden="true">→</span></button>
+            <button class="button button-secondary" data-go="how">See how it works <span aria-hidden="true">↓</span></button>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">♙</span> No account needed to try a scan</p>
+        </div>
+
+        <div class="preview-wrap">
+          <div class="preview-card">
+            <div class="preview-top">
+              <div class="preview-app"><span class="chat-avatar">C</span><div><strong>Campus Careers</strong><small>WhatsApp · Sample message</small></div></div>
+              <span class="sample-tag">SAMPLE</span>
+            </div>
+            <div class="chat-bubble">
+              <p>Congratulations! You've been selected for a paid internship.</p>
+              <p><mark>No interview required</mark>. To secure your position, <mark>pay a ₹999 registration fee</mark>.</p>
+              <p><mark>Confirm in the next 30 minutes</mark> to avoid losing this opportunity.</p>
+              <small class="message-time">10:42 AM</small>
+            </div>
+            <div class="preview-result">
+              <div><span class="risk-dot"></span><strong>High risk</strong><span class="score">88/100</span></div>
+              <span class="flag-count">⚑ 3 red flags detected</span>
+            </div>
+          </div>
+          <p class="preview-caption">● EXAMPLE / INTERNSHIP OFFER</p>
+        </div>
+      </div>
+
+      <div class="how-preview page-width" id="howPreview">
+        <div class="section-kicker">01 / THE PROCESS</div>
+        <div class="section-heading-row"><div><h2>How it works</h2><p>From a questionable message to a clearer next step.</p></div></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">▤</div><h3>Paste the message</h3><p>Copy a suspicious SMS, email, WhatsApp message or job offer into the scanner.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>Spot the red flags</h3><p>Our local rule-based checker highlights suspicious phrases and explains each warning.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Take safe action</h3><p>Review practical next steps before you click, reply, share details or send money.</p></article>
+        </div>
+        <div class="center-action"><button class="button button-primary" data-go="scan">Try the scanner →</button></div>
+      </div>
+    </section>
+
+    <section class="page-section page-width" id="how" data-section="how">
+      <div class="page-heading"><div class="section-kicker">01 / THE PROCESS</div><h1>How it works</h1><p>Three simple steps to understand a suspicious message.</p></div>
+      <div class="steps-grid steps-large">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">▤</div><h3>Paste the message</h3><p>Paste the complete text of an SMS, email, WhatsApp message, internship offer or other communication. You can scan without creating an account.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>Spot the red flags</h3><p>Scam Sense checks for common patterns such as upfront fees, urgent deadlines, suspicious links, requests for OTPs and unrealistic job promises.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">✓</div><h3>Take safe action</h3><p>Read the highlighted evidence and recommendations. Verify the sender independently and avoid sharing money or sensitive information.</p></article>
+      </div>
+      <div class="notice-card"><strong>Remember:</strong> This is an educational, rule-based checker. It cannot confirm whether a message is genuine or fraudulent. Always verify important claims independently.</div>
+    </section>
+
+    <section class="page-section page-width" id="scan" data-section="scan">
+      <div class="page-heading"><div class="section-kicker">02 / MESSAGE CHECK</div><h1>Scan a message</h1><p>Paste a suspicious message and check it for common scam indicators.</p></div>
+      <div class="scanner-layout">
+        <div class="panel scanner-panel">
+          <label for="messageInput" class="field-label">MESSAGE CONTENT</label>
+          <textarea id="messageInput" maxlength="10000" placeholder="Paste a suspicious SMS, WhatsApp message, email or job offer here..."></textarea>
+          <div class="textarea-meta"><span>Keep the full message for better context.</span><span id="charCount">0 / 10000</span></div>
+          <div class="sample-row"><span class="muted-label">TRY A SAMPLE</span><button class="sample-button" data-sample="job">Fake job offer</button><button class="sample-button" data-sample="bank">Bank / OTP alert</button><button class="sample-button" data-sample="prize">Prize message</button></div>
+          <div class="scanner-actions"><button class="button button-secondary" id="clearMessage">Clear</button><button class="button button-primary" id="scanButton">Scan Message <span>→</span></button></div>
+          <p class="privacy-note"><span aria-hidden="true">♙</span> Analysis runs in this browser. Your text is not sent to a server.</p>
+          <p class="form-message" id="scanError" role="alert"></p>
+        </div>
+        <aside class="panel scanner-aside"><div class="aside-icon">⌕</div><h3>What we look for</h3><ul class="check-list"><li>Upfront fees and payment requests</li><li>Artificial urgency or deadlines</li><li>Guaranteed jobs or no-interview claims</li><li>Suspicious links and domains</li><li>OTP, password or bank detail requests</li><li>Lottery and prize claims</li></ul><div class="aside-tip"><strong>Safety tip</strong><p>Never share an OTP, password or payment details with an unverified sender.</p></div></aside>
+      </div>
+      <div class="results-area" id="resultsArea" aria-live="polite" hidden>
+        <div class="results-heading"><div><div class="section-kicker">03 / ANALYSIS</div><h2>Scan results</h2></div><button class="button button-secondary button-small" id="newScan">New scan</button></div>
+        <div id="resultContent"></div>
+      </div>
+    </section>
+
+    <section class="page-section page-width" id="history" data-section="history">
+      <div class="page-heading"><div class="section-kicker">04 / YOUR ACTIVITY</div><h1>Scan history</h1><p>Review scans saved in this browser for your signed-in account.</p></div>
+      <div id="historyContent"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page-width footer-inner"><a class="brand" href="#home"><span class="brand-mark">⌁</span><span>Scam <strong>Sense</strong></span></a><p>Think before you click. Verify before you trust.</p><span>Client-side demo · No backend required</span></div></footer>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close icon-button" id="closeAuth" aria-label="Close">×</button>
+      <div class="modal-brand"><span class="brand-mark">⌁</span></div>
+      <h2 id="authTitle">Welcome to Scam Sense</h2>
+      <p class="modal-subtitle">Sign in to keep your scan history on this device.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Login</button><button class="auth-tab" data-auth-tab="signup">Sign up</button></div>
+      <form id="authForm">
+        <div class="form-field" id="nameField" hidden><label for="authName">Full name</label><input id="authName" type="text" autocomplete="name" placeholder="Your name"></div>
+        <div class="form-field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+        <div class="form-field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></div>
+        <p class="form-message" id="authMessage" role="alert"></p>
+        <button class="button button-primary button-full" id="authSubmit" type="submit">Login</button>
+      </form>
+      <p class="auth-disclaimer">Demo authentication only. Credentials are stored in this browser and are not protected like a real production account.</p>
+    </div>
+  </div>
+</body>
+</html>
